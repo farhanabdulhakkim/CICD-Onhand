@@ -1,0 +1,20 @@
+name: My First CI Pipeline
+
+# Trigger this flow every single time code is pushed to the repository
+on: [push]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest # Spins up a clean Linux server in the cloud
+
+    steps:
+    - name: Get our code
+      uses: actions/checkout@v4 # Clones your code onto the cloud server
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Run our automated tests
+      run: npm test
